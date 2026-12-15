@@ -873,7 +873,7 @@ func resourceAliyunInstanceCreate(d *schema.ResourceData, meta interface{}) erro
 			if err != nil {
 				return WrapErrorf(err, "查询机型可用区失败: "+DefaultErrorMsg, "alicloud_instance", action, AlibabaCloudSdkGoERROR)
 			}
-			return WrapErrorf(err, "当前机型[%s]在可用区[%s]库存不足，可用区[%s]库存充足", d.Get("instance_type"), d.Get("zone_id").(string), validZones)
+			return WrapErrorf(err, "当前机型[%s]在可用区[%s]库存不足，可用区[%s]库存充足", d.Get("instance_type"), d.Get("availability_zone").(string), validZones)
 		}
 		return WrapErrorf(err, DefaultErrorMsg, "alicloud_instance", action, AlibabaCloudSdkGoERROR)
 	}
