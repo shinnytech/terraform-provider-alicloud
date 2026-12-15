@@ -441,6 +441,10 @@ func (s *EcsService) DescribeAvailableResources(d *schema.ResourceData, meta int
 		request.SystemDiskCategory = strings.TrimSpace(v.(string))
 	}
 
+	if v, ok := d.GetOk("instance_type"); ok && strings.TrimSpace(v.(string)) != "" {
+		request.InstanceType = strings.TrimSpace(v.(string))
+	}
+
 	wait := incrementalWait(3*time.Second, 3*time.Second)
 	var response *ecs.DescribeAvailableResourceResponse
 	if err := resource.Retry(5*time.Minute, func() *resource.RetryError {
